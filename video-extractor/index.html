@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Video Extractor</title>
+</head>
+<body>
+  <h2>Video Extractor</h2>
+  <input type="text" id="url" placeholder="Inserisci URL del film">
+  <button onclick="extract()">Estrai</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function extract() {
+      const url = document.getElementById('url').value;
+      const res = await fetch(`/api/extract?url=${encodeURIComponent(url)}`);
+      const data = await res.json();
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
